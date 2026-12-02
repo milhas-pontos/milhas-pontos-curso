@@ -280,25 +280,42 @@
 		var pointsRate = value(calculator, "points-rate");
 		var dollar = value(calculator, "dollar");
 		var feeRate = value(calculator, "fee-rate");
-		var programField = calculator.querySelector('[name="program"]');
-		var option =
-			programField && programField.selectedOptions
-				? programField.selectedOptions[0]
-				: null;
-		var reference = officialMileReference(option);
-		var note = calculator.querySelector("[data-reference-note]");
-		var fee = purchase >= 0 && feeRate >= 0 ? (purchase * feeRate) / 100 : NaN;
-		var points =
-			purchase >= 0 && pointsRate >= 0 && dollar > 0
-				? Math.round((purchase / dollar) * pointsRate)
-				: NaN;
-		var cpm = Number.isFinite(fee) && points > 0 ? (fee / points) * 1000 : NaN;
+		var modeField = calculator.querySelector('[name="mode"]');
+		var byPoints = Boolean(modeField && modeField.value === "points");
+		var targetPoints = value(calculator, "target-points");
+		var fee;
+		var points;
+		var cpm;
 
-		if (note) note.classList.toggle("is-blank", !Number.isFinite(reference));
+		calculator.querySelectorAll("[data-mode-field]").forEach((field) => {
+			field.hidden = (field.dataset.modeField === "points") !== byPoints;
+		});
+		calculator.querySelectorAll("[data-mode-result]").forEach((result) => {
+			result.hidden = (result.dataset.modeResult === "points") !== byPoints;
+		});
+
+		if (byPoints) {
+			// Arredonda para cima, até os centavos, para a compra garantir os pontos.
+			purchase =
+				targetPoints > 0 && pointsRate > 0 && dollar > 0
+					? Math.ceil(
+							Number((((targetPoints / pointsRate) * dollar) * 100).toFixed(6)),
+						) / 100
+					: NaN;
+			points = targetPoints > 0 ? targetPoints : NaN;
+		} else {
+			points =
+				purchase >= 0 && pointsRate >= 0 && dollar > 0
+					? Math.round((purchase / dollar) * pointsRate)
+					: NaN;
+		}
+		fee = purchase >= 0 && feeRate >= 0 ? (purchase * feeRate) / 100 : NaN;
+		cpm = Number.isFinite(fee) && points > 0 ? (fee / points) * 1000 : NaN;
+
 		setOutput(
 			calculator,
-			"reference",
-			Number.isFinite(reference) ? formatMoney(reference) : "—",
+			"card-purchase",
+			byPoints ? formatMoney(purchase) : "—",
 		);
 		setOutput(calculator, "card-fee", formatMoney(fee));
 		setOutput(calculator, "card-points", formatNumber(points, 0));

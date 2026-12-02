@@ -127,7 +127,7 @@
     </div>
     <div class="title-section">
       <h1>Transferência no Carrinho</h1>
-      <p>Some os pontos que você já tem com os que compra agora. O bônus incide sobre essa soma, na proporção de 1 para 1.</p>
+      <p>Calcula o CPM final ao comprar pontos para transferir com bônus. O bônus incide sobre a soma dos pontos que você já tem com os que compra.</p>
     </div>
   </div>
   <div class="slide-body" style="gap:14px">
@@ -247,7 +247,7 @@
     </div>
     <div class="title-section">
       <h1>ALL Accor</h1>
-      <p>Ao escolher o programa, o milheiro de referência entra. A LATAM Pass também preenche 6.000 milhas para 1.000 Pontos Reward.</p>
+      <p>Calcula quanto custa o crédito All Accor em Reward e compara com o milheiro atual da ALL.</p>
     </div>
   </div>
   <div class="slide-body" style="gap:10px">
@@ -302,7 +302,7 @@
     </div>
     <div class="title-section">
       <h1>All Accor (Hospedagem)</h1>
-      <p>O desconto dos pontos sai do preço do hotel. O custo da hospedagem soma o que resta no hotel com o custo dos seus pontos.</p>
+      <p>Calcula quanto sai a hospedagem usando Reward como desconto, com o custo real dos pontos.</p>
     </div>
   </div>
   <div class="slide-body">
@@ -341,7 +341,7 @@
     </div>
     <div class="title-section">
       <h1>Cartão de Crédito</h1>
-      <p>A lupa busca a PTAX de venda do dólar. O Nubank Ultravioleta preenche 1,25% de cashback e 2,2 pontos por dólar. O Nubank Croma preenche 0,8% e 1,4. O Santander Unique preenche 1,20% e 2,2. O Revolut Ultra preenche 0% e 3. Sem cartão, informe esses campos.</p>
+      <p>Calcula o cashback e os pontos que a compra gera no cartão. Se o seu cartão não estiver na lista, preencha os campos.</p>
     </div>
   </div>
   <div class="slide-body">
@@ -392,13 +392,22 @@
     </div>
     <div class="title-section">
       <h1>Cartão de Crédito (Gerar Milhas)</h1>
-      <p>O custo da compra é a taxa da maquininha. O CPM divide essa taxa pelos pontos gerados. O programa mostra o milheiro de referência.</p>
+      <p>Calcula os pontos que uma compra gera no cartão, ou quanto gastar para atingir os pontos desejados. Mostra também o CPM, com a taxa da maquininha.</p>
     </div>
   </div>
   <div class="slide-body">
     <div class="calculator" data-calculator="card-miles">
       <div class="calculator-fields cols-3">
-        <div class="calculator-field"><label for="s7-purchase">Valor da compra (R$)</label><input class="calculator-input" id="s7-purchase" name="purchase" type="text" inputmode="decimal" data-mask="money" autocomplete="off"></div>
+        <div class="calculator-field"><label for="s7-mode">Calcular a partir de</label>
+          <select class="calculator-input" id="s7-mode" name="mode">
+            <option value="purchase">Valor da compra</option>
+            <option value="points">Pontos desejados</option>
+          </select>
+        </div>
+        <div class="calculator-field" data-mode-field="purchase"><label for="s7-purchase">Valor da compra (R$)</label><input class="calculator-input" id="s7-purchase" name="purchase" type="text" inputmode="decimal" data-mask="money" autocomplete="off"></div>
+        <div class="calculator-field" data-mode-field="points" hidden><label for="s7-target">Pontos desejados</label><input class="calculator-input" id="s7-target" name="target-points" type="text" inputmode="numeric" data-mask="integer" autocomplete="off"></div>
+      </div>
+      <div class="calculator-fields cols-3">
         <div class="calculator-field"><label for="s7-points">Pontos por dólar</label><input class="calculator-input" id="s7-points" name="points-rate" type="text" inputmode="decimal" data-mask="decimal" autocomplete="off"></div>
         <div class="calculator-field"><label for="s7-dollar">Dólar (R$)</label>
           <div class="fx-lookup">
@@ -409,25 +418,18 @@
           </div>
           <p class="field-note fx-quote is-blank" data-fx-note></p>
         </div>
-      </div>
-      <div class="calculator-fields cols-3">
         <div class="calculator-field"><label for="s7-fee">Taxa maquininha (%)</label><div class="pct-input"><input class="calculator-input" id="s7-fee" name="fee-rate" type="text" inputmode="decimal" data-mask="decimal" autocomplete="off"><span class="pct-suffix" aria-hidden="true">%</span></div></div>
-        <div class="calculator-field"><label for="s7-program">Programa de pontos</label>
-          <select class="calculator-input" id="s7-program" name="program" data-program-source>
-            <option value="">Selecione</option>
-          </select>
-          <p class="field-note is-blank" data-reference-note>Milheiro de referência: <strong data-output="reference">—</strong></p>
-        </div>
       </div>
       <div class="calculator-results cols-3" aria-live="polite">
+        <div class="calculator-result" data-mode-result="points" hidden><span>Valor da compra necessário</span><output data-output="card-purchase">—</output></div>
         <div class="calculator-result"><span>Taxa da maquininha</span><output data-output="card-fee">—</output></div>
-        <div class="calculator-result"><span>Pontos gerados</span><output data-output="card-points">—</output></div>
+        <div class="calculator-result" data-mode-result="purchase"><span>Pontos gerados</span><output data-output="card-points">—</output></div>
         <div class="calculator-result"><span>Valor do CPM</span><output data-output="card-cpm">—</output></div>
       </div>
     </div>
     <div class="formula-box">
       <div class="formula-label">Fórmula</div>
-      <div class="equation">taxa = compra × taxa ÷ 100. Pontos = compra ÷ dólar × pontos por dólar. CPM = taxa ÷ pontos × 1.000.</div>
+      <div class="equation">taxa = compra × taxa ÷ 100. Pontos = compra ÷ dólar × pontos por dólar. Compra necessária = pontos desejados ÷ pontos por dólar × dólar. CPM = taxa ÷ pontos × 1.000.</div>
     </div>
   </div>
   <div class="alert-box info">
